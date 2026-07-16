@@ -7,3 +7,7 @@ __pycache__/
 venv/
 env/
 .env.local
+*.mp4
+*.log
+.DS_Store
+Thumbs.db
