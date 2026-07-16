@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>智能化认知诊断系统 | Cognitive Diagnosis MVP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis-network.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis-network.min.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <h1>🧠 智能化认知诊断系统</h1>
+  <span class="sub">基于 DINA 模型 + AI 个性化辅导</span>
+</header>
+
+<!-- Tab Navigation -->
+<nav class="tabs">
+  <button class="tab active" onclick="switchTab('overview')" id="tab-overview">📊 学生概览</button>
+  <button class="tab" onclick="switchTab('graph')" id="tab-graph">🗺️ 知识图谱</button>
+  <button class="tab" onclick="switchTab('diagnose')" id="tab-diagnose">🎯 智能诊断</button>
+  <button class="tab" onclick="switchTab('report')" id="tab-report">📄 学习报告</button>
+</nav>
+
+<!-- Tab 1: 学生概览 -->
+<div id="panel-overview" class="panel active">
+  <div class="controls">
+    <label>选择学生 👤</label>
+    <select id="student-select" onchange="loadStudentData()">
+      <option value="">-- 请选择学生 --</option>
+    </select>
+    <span id="student-avg" class="badge"></span>
+  </div>
+
+  <div class="grid-2col">
+    <div class="card">
+      <h3>📈 认知掌握雷达图</h3>
+      <div id="radar-chart" style="height:420px"></div>
+    </div>
+    <div class="card">
+      <h3>⚠️ 薄弱知识点 Top 5</h3>
+      <div id="weak-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tab 2: 知识图谱 -->
+<div id="panel-graph" class="panel">
+  <div class="controls">
+    <label>知识点关系图谱（30节点 / 24边）</label>
+    <span class="hint">🔴代数 🟢几何 🔵统计概率 🟡综合</span>
+  </div>
+  <div class="card"><div id="graph-viz" style="height:550px"></div></div>
+</div>
+
+<!-- Tab 3: 智能诊断 -->
+<div id="panel-diagnose" class="panel">
+  <div class="controls">
+    <label>AI 诊断对话 💬</label>
+    <select id="chat-student" onchange="refreshChatStudent()">
+      <option value="">-- 选定诊断目标学生 --</option>
+    </select>
+  </div>
+  <div class="chat-container">
+    <div id="chat-messages" class="chat-messages">
+      <div class="msg bot">👋 你好！我是 AI 辅导助手。请在右上角选择学生，我会根据他的学情给出诊断和推荐。</div>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-input" placeholder="输入你的问题，例如：我的弱项是什么？推荐哪些题？" onkeypress="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()">发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tab 4: 学习报告 -->
+<div id="panel-report" class="panel">
+  <div class="controls">
+    <label>生成个性化学习报告 📝</label>
+    <select id="report-student" onchange="loadReport()">
+      <option value="">-- 选择学生 --</option>
+    </select>
+  </div>
+  <div id="report-content" class="card report-card">
+    <p style="color:#888">请选择一个学生以生成学习报告</p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
